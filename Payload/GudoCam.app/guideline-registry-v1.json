@@ -1,0 +1,489 @@
+{
+  "geometryVersion": 1,
+  "source": "manual_guideline",
+  "groups": [
+    {
+      "id": "basic",
+      "name": {
+        "ko": "격자·기본선",
+        "en": "Grids & Lines"
+      }
+    },
+    {
+      "id": "golden",
+      "name": {
+        "ko": "황금비",
+        "en": "Golden Ratio"
+      }
+    },
+    {
+      "id": "diagonal",
+      "name": {
+        "ko": "대각·삼각",
+        "en": "Diagonals"
+      }
+    },
+    {
+      "id": "framing",
+      "name": {
+        "ko": "프레임·배치",
+        "en": "Frames & Shapes"
+      }
+    },
+    {
+      "id": "depth",
+      "name": {
+        "ko": "원근·곡선",
+        "en": "Depth & Curves"
+      }
+    }
+  ],
+  "guidelines": [
+    {
+      "id": "thirds",
+      "name": {
+        "ko": "삼분할 격자",
+        "en": "Rule of Thirds"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "center_v",
+      "name": {
+        "ko": "중앙 세로",
+        "en": "Center Vertical"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 1
+    },
+    {
+      "id": "center_h",
+      "name": {
+        "ko": "중앙 가로",
+        "en": "Center Horizontal"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 13
+    },
+    {
+      "id": "third_v1",
+      "name": {
+        "ko": "⅓ 세로",
+        "en": "1/3 Vertical"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 2
+    },
+    {
+      "id": "third_v2",
+      "name": {
+        "ko": "⅔ 세로",
+        "en": "2/3 Vertical"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 3
+    },
+    {
+      "id": "third_h1",
+      "name": {
+        "ko": "⅓ 가로",
+        "en": "1/3 Horizontal"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 17
+    },
+    {
+      "id": "third_h2",
+      "name": {
+        "ko": "⅔ 가로",
+        "en": "2/3 Horizontal"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 18
+    },
+    {
+      "id": "thirds_v",
+      "name": {
+        "ko": "삼분할 세로",
+        "en": "Vertical Thirds"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 4
+    },
+    {
+      "id": "thirds_h",
+      "name": {
+        "ko": "삼분할 가로",
+        "en": "Horizontal Thirds"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 5
+    },
+    {
+      "id": "cross",
+      "name": {
+        "ko": "중앙 십자",
+        "en": "Cross"
+      },
+      "group": "basic",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 6
+    },
+    {
+      "id": "grid4",
+      "name": {
+        "ko": "4×4 격자",
+        "en": "4×4 Grid"
+      },
+      "group": "basic",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "spiral",
+      "name": {
+        "ko": "황금나선",
+        "en": "Golden Spiral"
+      },
+      "group": "golden",
+      "premium": true,
+      "quarterTurnStates": [
+        0,
+        2
+      ],
+      "supportsMirror": true,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "phi",
+      "name": {
+        "ko": "황금비 격자",
+        "en": "Phi Grid"
+      },
+      "group": "golden",
+      "premium": true,
+      "quarterTurnStates": [
+        0,
+        1
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "diag_down",
+      "name": {
+        "ko": "하향 대각선",
+        "en": "Diagonal ↘"
+      },
+      "group": "diagonal",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 15
+    },
+    {
+      "id": "diag_up",
+      "name": {
+        "ko": "상향 대각선",
+        "en": "Diagonal ↗"
+      },
+      "group": "diagonal",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 16
+    },
+    {
+      "id": "triangle",
+      "name": {
+        "ko": "삼각 배치 · V",
+        "en": "Triangle / V"
+      },
+      "group": "diagonal",
+      "premium": false,
+      "quarterTurnStates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 12
+    },
+    {
+      "id": "diagonal_x",
+      "name": {
+        "ko": "X자 대각선",
+        "en": "X Diagonal"
+      },
+      "group": "diagonal",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "golden_triangle",
+      "name": {
+        "ko": "황금 삼각형",
+        "en": "Golden Triangle"
+      },
+      "group": "diagonal",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": true,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "harmonious",
+      "name": {
+        "ko": "조화 삼각형",
+        "en": "Harmonious Triangle"
+      },
+      "group": "diagonal",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": true,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "baroque",
+      "name": {
+        "ko": "바로크 대각선",
+        "en": "Baroque Diagonal"
+      },
+      "group": "diagonal",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": true,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "circle",
+      "name": {
+        "ko": "원형",
+        "en": "Circle"
+      },
+      "group": "framing",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 14
+    },
+    {
+      "id": "frame",
+      "name": {
+        "ko": "프레임 속 프레임",
+        "en": "Frame in Frame"
+      },
+      "group": "framing",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "diamond",
+      "name": {
+        "ko": "마름모",
+        "en": "Diamond"
+      },
+      "group": "framing",
+      "premium": true,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "l_shape",
+      "name": {
+        "ko": "L자 배치",
+        "en": "L Arrangement"
+      },
+      "group": "framing",
+      "premium": true,
+      "quarterTurnStates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "radial",
+      "name": {
+        "ko": "중앙 방사형",
+        "en": "Radial"
+      },
+      "group": "depth",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 7
+    },
+    {
+      "id": "radial_tl",
+      "name": {
+        "ko": "좌상단 방사형",
+        "en": "Radial · Upper Left"
+      },
+      "group": "depth",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 8
+    },
+    {
+      "id": "radial_tr",
+      "name": {
+        "ko": "우상단 방사형",
+        "en": "Radial · Upper Right"
+      },
+      "group": "depth",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 9
+    },
+    {
+      "id": "radial_bl",
+      "name": {
+        "ko": "좌하단 방사형",
+        "en": "Radial · Lower Left"
+      },
+      "group": "depth",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 10
+    },
+    {
+      "id": "radial_br",
+      "name": {
+        "ko": "우하단 방사형",
+        "en": "Radial · Lower Right"
+      },
+      "group": "depth",
+      "premium": false,
+      "quarterTurnStates": [
+        0
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": 11
+    },
+    {
+      "id": "converging",
+      "name": {
+        "ko": "수렴선",
+        "en": "Converging Lines"
+      },
+      "group": "depth",
+      "premium": true,
+      "quarterTurnStates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "supportsMirror": false,
+      "legacyCompositionNumber": null
+    },
+    {
+      "id": "compound",
+      "name": {
+        "ko": "S자 복합 곡선",
+        "en": "Compound Curve"
+      },
+      "group": "depth",
+      "premium": true,
+      "quarterTurnStates": [
+        0,
+        1
+      ],
+      "supportsMirror": true,
+      "legacyCompositionNumber": null
+    }
+  ]
+}

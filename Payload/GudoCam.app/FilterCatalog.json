@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "catalog_version": "2026-10-28.2",
+  "color_space": "sRGB",
+  "cube_dimension": 33,
+  "processing": {
+    "status": "Visibility revision after real-photo review: authored for a clear mobile-preview change at recommended 75-85% strength. Skin-range attenuation and neutral-food highlights remain constrained; verify on physical-device capture before release.",
+    "input": "Color-managed camera image. LUT coordinates and values are bounded, encoded sRGB RGB in [0,1].",
+    "working_color_space": "linear sRGB; export/display sRGB. CIColorCubeWithColorSpace inputColorSpace is sRGB.",
+    "cube_layout": "33 x 33 x 33 float32 RGBA, alpha=1, red varies fastest, then green, then blue. Cached by full recipe.",
+    "order": [
+      "HSV selective color and global saturation",
+      "midtone warmth and tint",
+      "shadow/highlight color separation",
+      "skin-like color preservation",
+      "per-channel monotone cubic tone curve",
+      "optional monochrome",
+      "highlight halation from ungraded input",
+      "fixed-seed monochrome grain",
+      "centered vignette",
+      "intensity alpha-mask mix with original"
+    ],
+    "warmth": "Signed encoded-sRGB red addition and blue subtraction, weighted by 4Y(1-Y). Positive is warm; no Kelvin reinterpretation.",
+    "tint": "Adds [tint/2,-tint,tint/2] * 4Y(1-Y). Y uses encoded input RGB coefficients [0.2126,0.7152,0.0722].",
+    "hue_adjustments": "HSV hue in degrees; circular cubic-smooth falloff to radius. Hue shift adds degrees; saturation_scale and value_scale multiply HSV saturation/value with weighted interpolation from 1. All selections use the original hue.",
+    "split_tint": "RGB deltas: (shadow_tint*(1-Y)^2 + highlight_tint*Y^2) * 4Y(1-Y).",
+    "skin_protection": "Hue 28 degrees +/-32; smooth saturation and luminance gates attenuate creative color changes. This is a color-range heuristic, not face/person segmentation. Tone still applies.",
+    "tone_curve": "Output values at input [0,.25,.5,.75,1], monotone cubic Hermite interpolation; endpoint slopes use nearest secant, interior slopes harmonic mean. Applied per RGB channel.",
+    "monochrome_weights": "Optional RGB weights after the tone curve, sum 1; repeated into all RGB output channels.",
+    "grain": "256px tile, fixed xorshift64* seed, mean of two uniform values. Monochrome linear RGB neutral 0.5; soft-light blended by amount. Pixel spacing=size*short image side, anchored to image extent origin; same seed every frame.",
+    "halation": "Threshold original linear luminance, clamp [0,1], edge-clamped Gaussian blur radius=radius*short side; multiply by color and amount, screen blend over graded image.",
+    "vignette": "CIVignetteEffect centered on extent; radius=.66*short side, falloff=.55, intensity=vignette.",
+    "intensity": "0 returns original object; 1 is full processed result. Intermediate values linearly mix in CIContext working color space using an alpha mask. Monochrome at intermediate intensity retains some original color.",
+    "extent": "All spatial effects are cropped to the original finite extent, including nonzero origins.",
+    "versioning": "Increment catalog_version whenever pixel results change. The JSON is the numerical source; server copies must match the shipped version.",
+    "revision": "2026-10-28.2 strengthens selective hue changes, tone separation and differentiated film texture after user found .1 too subtle. Silver documentary remains unchanged. Values are creative interpretations, not measured film-stock matches."
+  },
+  "filters": [
+    {
+      "id": "clear_sky",
+      "pack": "basic",
+      "default_intensity": 0.85,
+      "intent": "Clear cyan-blue sky and water with stronger depth; keep clouds and skin-like colors stable.",
+      "recipe": {
+        "warmth": -0.008,
+        "tint": 0,
+        "saturation": 1.025,
+        "tone_curve": [
+          0,
+          0.23,
+          0.51,
+          0.772,
+          1
+        ],
+        "hue_adjustments": [
+          {
+            "center": 215,
+            "radius": 55,
+            "hue_shift": -5,
+            "saturation_scale": 1.42,
+            "value_scale": 0.88
+          },
+          {
+            "center": 180,
+            "radius": 30,
+            "hue_shift": -2,
+            "saturation_scale": 1.15,
+            "value_scale": 0.98
+          }
+        ],
+        "shadow_tint": [
+          0,
+          0,
+          0
+        ],
+        "highlight_tint": [
+          0,
+          0,
+          0
+        ],
+        "skin_protection": 0.98,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "fresh_green",
+      "pack": "basic",
+      "default_intensity": 0.85,
+      "intent": "Fresh green leaf separation: shift yellow-green toward green and deepen foliage without coloring neutral highlights.",
+      "recipe": {
+        "warmth": 0,
+        "tint": 0,
+        "saturation": 1.02,
+        "tone_curve": [
+          0,
+          0.225,
+          0.52,
+          0.775,
+          1
+        ],
+        "hue_adjustments": [
+          {
+            "center": 90,
+            "radius": 55,
+            "hue_shift": 15,
+            "saturation_scale": 1.2,
+            "value_scale": 0.94
+          },
+          {
+            "center": 55,
+            "radius": 24,
+            "hue_shift": 10,
+            "saturation_scale": 1.03,
+            "value_scale": 1
+          }
+        ],
+        "shadow_tint": [
+          -0.008,
+          0.018,
+          -0.004
+        ],
+        "highlight_tint": [
+          0,
+          0.006,
+          0
+        ],
+        "skin_protection": 0.98,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "warm_cafe",
+      "pack": "basic",
+      "default_intensity": 0.8,
+      "intent": "Golden indoor midtones and amber wood; restrained saturation and lifted midtones, with protected skin colors.",
+      "recipe": {
+        "warmth": 0.075,
+        "tint": 0.003,
+        "saturation": 0.94,
+        "tone_curve": [
+          0.012,
+          0.27,
+          0.545,
+          0.785,
+          0.995
+        ],
+        "hue_adjustments": [
+          {
+            "center": 38,
+            "radius": 40,
+            "hue_shift": -4,
+            "saturation_scale": 1.22,
+            "value_scale": 1.02
+          }
+        ],
+        "shadow_tint": [
+          0.025,
+          0.008,
+          -0.018
+        ],
+        "highlight_tint": [
+          0.045,
+          0.018,
+          -0.035
+        ],
+        "skin_protection": 0.9,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "soft_portrait",
+      "pack": "basic",
+      "default_intensity": 0.85,
+      "intent": "Clean airy portraits: visibly lifted midtones, gentle reds and calmer backgrounds; no skin smoothing or film texture.",
+      "recipe": {
+        "warmth": 0.006,
+        "tint": 0,
+        "saturation": 0.89,
+        "tone_curve": [
+          0.025,
+          0.31,
+          0.57,
+          0.805,
+          0.995
+        ],
+        "hue_adjustments": [
+          {
+            "center": 12,
+            "radius": 32,
+            "hue_shift": 0,
+            "saturation_scale": 0.82,
+            "value_scale": 1
+          },
+          {
+            "center": 112,
+            "radius": 58,
+            "hue_shift": 0,
+            "saturation_scale": 0.86,
+            "value_scale": 1.015
+          },
+          {
+            "center": 225,
+            "radius": 55,
+            "hue_shift": 0,
+            "saturation_scale": 0.9,
+            "value_scale": 1.02
+          }
+        ],
+        "shadow_tint": [
+          0.004,
+          0.002,
+          0
+        ],
+        "highlight_tint": [
+          0.002,
+          0,
+          0.003
+        ],
+        "skin_protection": 0.55,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "fresh_food",
+      "pack": "basic",
+      "default_intensity": 0.85,
+      "intent": "Crisp ingredient color and deeper golden browns; neutral white dishes remain neutral.",
+      "recipe": {
+        "warmth": 0.003,
+        "tint": 0,
+        "saturation": 1.06,
+        "tone_curve": [
+          0,
+          0.22,
+          0.525,
+          0.79,
+          1
+        ],
+        "hue_adjustments": [
+          {
+            "center": 8,
+            "radius": 30,
+            "hue_shift": 0,
+            "saturation_scale": 1.32,
+            "value_scale": 1
+          },
+          {
+            "center": 36,
+            "radius": 25,
+            "hue_shift": 0,
+            "saturation_scale": 1.22,
+            "value_scale": 0.98
+          },
+          {
+            "center": 58,
+            "radius": 22,
+            "hue_shift": 0,
+            "saturation_scale": 1.15,
+            "value_scale": 1
+          },
+          {
+            "center": 110,
+            "radius": 35,
+            "hue_shift": 3,
+            "saturation_scale": 1.25,
+            "value_scale": 0.99
+          }
+        ],
+        "shadow_tint": [
+          0,
+          0,
+          0
+        ],
+        "highlight_tint": [
+          0,
+          0,
+          0
+        ],
+        "skin_protection": 0.93,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "sunset_glow",
+      "pack": "basic",
+      "default_intensity": 0.8,
+      "intent": "Golden-orange highlights separated from plum-blue shadows; stronger sunset color without spatial glow.",
+      "recipe": {
+        "warmth": 0.025,
+        "tint": 0,
+        "saturation": 1.08,
+        "tone_curve": [
+          0.008,
+          0.225,
+          0.515,
+          0.79,
+          0.99
+        ],
+        "hue_adjustments": [
+          {
+            "center": 27,
+            "radius": 40,
+            "hue_shift": -3,
+            "saturation_scale": 1.28,
+            "value_scale": 1
+          },
+          {
+            "center": 315,
+            "radius": 45,
+            "hue_shift": 3,
+            "saturation_scale": 1.25,
+            "value_scale": 1
+          },
+          {
+            "center": 230,
+            "radius": 45,
+            "hue_shift": 4,
+            "saturation_scale": 1.12,
+            "value_scale": 0.95
+          }
+        ],
+        "shadow_tint": [
+          -0.045,
+          -0.018,
+          0.065
+        ],
+        "highlight_tint": [
+          0.11,
+          0.035,
+          -0.055
+        ],
+        "skin_protection": 0.93,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "cool_city",
+      "pack": "basic",
+      "default_intensity": 0.85,
+      "intent": "Cool steel-blue urban tones with restrained yellow-green color and firm architectural contrast.",
+      "recipe": {
+        "warmth": -0.042,
+        "tint": 0,
+        "saturation": 0.79,
+        "tone_curve": [
+          0.008,
+          0.21,
+          0.475,
+          0.76,
+          0.995
+        ],
+        "hue_adjustments": [
+          {
+            "center": 65,
+            "radius": 45,
+            "hue_shift": 0,
+            "saturation_scale": 0.65,
+            "value_scale": 1
+          },
+          {
+            "center": 125,
+            "radius": 45,
+            "hue_shift": 0,
+            "saturation_scale": 0.78,
+            "value_scale": 0.98
+          },
+          {
+            "center": 215,
+            "radius": 50,
+            "hue_shift": -3,
+            "saturation_scale": 1.12,
+            "value_scale": 0.96
+          }
+        ],
+        "shadow_tint": [
+          -0.05,
+          0.018,
+          0.065
+        ],
+        "highlight_tint": [
+          -0.008,
+          0.004,
+          0.014
+        ],
+        "skin_protection": 0.95,
+        "monochrome_weights": null,
+        "grain": null,
+        "halation": null,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "travel_negative",
+      "pack": "film",
+      "default_intensity": 0.8,
+      "intent": "Warm golden travel negative with olive greens, cyan-blue shadows, visible fine grain and gentle corner falloff.",
+      "recipe": {
+        "warmth": 0.058,
+        "tint": 0,
+        "saturation": 1.03,
+        "tone_curve": [
+          0.042,
+          0.235,
+          0.54,
+          0.805,
+          0.98
+        ],
+        "hue_adjustments": [
+          {
+            "center": 52,
+            "radius": 35,
+            "hue_shift": -4,
+            "saturation_scale": 1.15,
+            "value_scale": 1
+          },
+          {
+            "center": 110,
+            "radius": 50,
+            "hue_shift": -9,
+            "saturation_scale": 0.94,
+            "value_scale": 0.98
+          },
+          {
+            "center": 220,
+            "radius": 50,
+            "hue_shift": -7,
+            "saturation_scale": 1.14,
+            "value_scale": 0.95
+          }
+        ],
+        "shadow_tint": [
+          -0.018,
+          0.018,
+          0.025
+        ],
+        "highlight_tint": [
+          0.065,
+          0.034,
+          -0.035
+        ],
+        "skin_protection": 0.88,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.16,
+          "size": 0.002,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.28
+      }
+    },
+    {
+      "id": "portrait_negative",
+      "pack": "film",
+      "default_intensity": 0.85,
+      "intent": "Creamy portrait negative with muted greens, compressed highlights and a matte shadow floor; fine grain separates it from clean portrait color.",
+      "recipe": {
+        "warmth": 0.032,
+        "tint": 0.002,
+        "saturation": 0.83,
+        "tone_curve": [
+          0.065,
+          0.285,
+          0.52,
+          0.735,
+          0.94
+        ],
+        "hue_adjustments": [
+          {
+            "center": 20,
+            "radius": 30,
+            "hue_shift": 0,
+            "saturation_scale": 0.95,
+            "value_scale": 1
+          },
+          {
+            "center": 112,
+            "radius": 58,
+            "hue_shift": -9,
+            "saturation_scale": 0.78,
+            "value_scale": 1
+          },
+          {
+            "center": 225,
+            "radius": 50,
+            "hue_shift": -3,
+            "saturation_scale": 0.82,
+            "value_scale": 1.025
+          }
+        ],
+        "shadow_tint": [
+          0.012,
+          0.024,
+          0.008
+        ],
+        "highlight_tint": [
+          0.06,
+          0.024,
+          -0.018
+        ],
+        "skin_protection": 0.88,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.12,
+          "size": 0.0018,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.18
+      }
+    },
+    {
+      "id": "vivid_slide",
+      "pack": "film",
+      "default_intensity": 0.8,
+      "intent": "Crisp slide-film interpretation with deeper blue and green, strong middle-tone contrast and very fine restrained grain.",
+      "recipe": {
+        "warmth": 0,
+        "tint": 0,
+        "saturation": 1.13,
+        "tone_curve": [
+          0.006,
+          0.18,
+          0.505,
+          0.825,
+          0.995
+        ],
+        "hue_adjustments": [
+          {
+            "center": 110,
+            "radius": 60,
+            "hue_shift": 2,
+            "saturation_scale": 1.2,
+            "value_scale": 0.94
+          },
+          {
+            "center": 225,
+            "radius": 55,
+            "hue_shift": 2,
+            "saturation_scale": 1.26,
+            "value_scale": 0.87
+          },
+          {
+            "center": 0,
+            "radius": 30,
+            "hue_shift": 0,
+            "saturation_scale": 1.1,
+            "value_scale": 0.99
+          }
+        ],
+        "shadow_tint": [
+          -0.008,
+          -0.004,
+          0.012
+        ],
+        "highlight_tint": [
+          0.008,
+          0.004,
+          0
+        ],
+        "skin_protection": 0.96,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.055,
+          "size": 0.0012,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.18
+      }
+    },
+    {
+      "id": "documentary_chrome",
+      "pack": "film",
+      "default_intensity": 0.85,
+      "intent": "Muted documentary chrome with dark structured midtones, cyan shadows and warm restrained highlights; tactile medium grain.",
+      "recipe": {
+        "warmth": -0.005,
+        "tint": 0,
+        "saturation": 0.65,
+        "tone_curve": [
+          0.04,
+          0.195,
+          0.455,
+          0.755,
+          0.965
+        ],
+        "hue_adjustments": [
+          {
+            "center": 0,
+            "radius": 45,
+            "hue_shift": 0,
+            "saturation_scale": 0.8,
+            "value_scale": 1
+          },
+          {
+            "center": 120,
+            "radius": 65,
+            "hue_shift": -6,
+            "saturation_scale": 0.75,
+            "value_scale": 0.98
+          },
+          {
+            "center": 220,
+            "radius": 45,
+            "hue_shift": -9,
+            "saturation_scale": 0.88,
+            "value_scale": 0.98
+          }
+        ],
+        "shadow_tint": [
+          -0.035,
+          0.026,
+          0.06
+        ],
+        "highlight_tint": [
+          0.045,
+          0.018,
+          -0.014
+        ],
+        "skin_protection": 0.87,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.18,
+          "size": 0.0024,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.28
+      }
+    },
+    {
+      "id": "instant_memory",
+      "pack": "film",
+      "default_intensity": 0.8,
+      "intent": "Instant-print memory with lifted olive shadows, rosy warm highlights, limited color range and visible paper-like grain.",
+      "recipe": {
+        "warmth": 0.024,
+        "tint": 0.005,
+        "saturation": 0.73,
+        "tone_curve": [
+          0.13,
+          0.335,
+          0.555,
+          0.75,
+          0.91
+        ],
+        "hue_adjustments": [
+          {
+            "center": 100,
+            "radius": 60,
+            "hue_shift": -10,
+            "saturation_scale": 0.78,
+            "value_scale": 0.98
+          },
+          {
+            "center": 225,
+            "radius": 50,
+            "hue_shift": -5,
+            "saturation_scale": 0.78,
+            "value_scale": 1.025
+          }
+        ],
+        "shadow_tint": [
+          0.008,
+          0.045,
+          -0.018
+        ],
+        "highlight_tint": [
+          0.055,
+          -0.016,
+          0.025
+        ],
+        "skin_protection": 0.82,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.22,
+          "size": 0.0032,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.38
+      }
+    },
+    {
+      "id": "tungsten_night",
+      "pack": "film",
+      "default_intensity": 0.8,
+      "intent": "Night cinema with deep blue-teal ambience, warm orange lights, visible red highlight halation and textured shadows.",
+      "recipe": {
+        "warmth": -0.045,
+        "tint": 0.004,
+        "saturation": 0.93,
+        "tone_curve": [
+          0.022,
+          0.205,
+          0.475,
+          0.77,
+          0.98
+        ],
+        "hue_adjustments": [
+          {
+            "center": 195,
+            "radius": 55,
+            "hue_shift": -5,
+            "saturation_scale": 1.2,
+            "value_scale": 0.91
+          },
+          {
+            "center": 32,
+            "radius": 40,
+            "hue_shift": -8,
+            "saturation_scale": 1.25,
+            "value_scale": 1
+          }
+        ],
+        "shadow_tint": [
+          -0.08,
+          0.018,
+          0.105
+        ],
+        "highlight_tint": [
+          0.055,
+          0.014,
+          -0.015
+        ],
+        "skin_protection": 0.9,
+        "monochrome_weights": null,
+        "grain": {
+          "amount": 0.23,
+          "size": 0.0026,
+          "seed": 20261028
+        },
+        "halation": {
+          "amount": 0.45,
+          "radius": 0.014,
+          "threshold": 0.35,
+          "color": [
+            1,
+            0.12,
+            0.035
+          ]
+        },
+        "vignette": 0.3
+      }
+    },
+    {
+      "id": "silver_documentary",
+      "pack": "film",
+      "default_intensity": 1,
+      "intent": "Color-weighted monochrome with preserved midtones and restrained grain.",
+      "recipe": {
+        "warmth": 0,
+        "tint": 0,
+        "saturation": 1,
+        "tone_curve": [
+          0.018,
+          0.225,
+          0.505,
+          0.785,
+          0.99
+        ],
+        "hue_adjustments": [],
+        "shadow_tint": [
+          0,
+          0,
+          0
+        ],
+        "highlight_tint": [
+          0,
+          0,
+          0
+        ],
+        "skin_protection": 0,
+        "monochrome_weights": [
+          0.3,
+          0.59,
+          0.11
+        ],
+        "grain": {
+          "amount": 0.065,
+          "size": 0.0012,
+          "seed": 20261028
+        },
+        "halation": null,
+        "vignette": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "identifier": "D6CAB63B-C865-46AA-9A39-E6A6E9C7AC9F",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4400",
+      "familyShareable": false,
+      "internalID": "TOPUP_LIVE_S_001",
+      "localizations": [
+        {
+          "description": "Permanent tokens. Used after daily quota.",
+          "displayName": "30 Live tokens",
+          "locale": "en_US"
+        },
+        {
+          "description": "영구 보관. 일일 토큰 소진 후 사용.",
+          "displayName": "라이브 30회",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.gudocam.topup.live.s",
+      "referenceName": "Topup Live S — 30 tokens",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "15000",
+      "familyShareable": false,
+      "internalID": "TOPUP_LIVE_L_001",
+      "localizations": [
+        {
+          "description": "Permanent tokens. Best per-token value.",
+          "displayName": "150 Live tokens",
+          "locale": "en_US"
+        },
+        {
+          "description": "영구 보관. 회당 가성비 우수.",
+          "displayName": "라이브 150회",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.gudocam.topup.live.l",
+      "referenceName": "Topup Live L — 150 tokens",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3300",
+      "familyShareable": false,
+      "internalID": "TOPUP_REVIEW_S_001",
+      "localizations": [
+        {
+          "description": "Permanent tokens. Used after daily quota.",
+          "displayName": "8 Review tokens",
+          "locale": "en_US"
+        },
+        {
+          "description": "영구 보관. 일일 토큰 소진 후 사용.",
+          "displayName": "리뷰 8회",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.gudocam.topup.review.s",
+      "referenceName": "Topup Review S — 8 tokens",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "7700",
+      "familyShareable": false,
+      "internalID": "TOPUP_REVIEW_L_001",
+      "localizations": [
+        {
+          "description": "Permanent tokens. Best per-token value.",
+          "displayName": "25 Review tokens",
+          "locale": "en_US"
+        },
+        {
+          "description": "영구 보관. 회당 가성비 우수.",
+          "displayName": "리뷰 25회",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.gudocam.topup.review.l",
+      "referenceName": "Topup Review L — 25 tokens",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6759212077",
+    "_developerTeamID": "W78647GWVD",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "ko_KR",
+    "_storefront": "KOR",
+    "_storeKitErrors": [
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Load Products"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Purchase"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Verification"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Store Sync"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Subscription Status"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Transaction"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Manage Subscriptions Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Refund Request Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups": [
+    {
+      "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+      "localizations": [
+        {
+          "description": "Access premium AI photography features",
+          "displayName": "GudoCam Premium",
+          "locale": "en_US"
+        },
+        {
+          "description": "프리미엄 AI 사진 촬영 기능 이용",
+          "displayName": "구도캠 프리미엄",
+          "locale": "ko"
+        }
+      ],
+      "name": "GudoCam Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4400",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "PRO_WEEKLY_001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Pro tier weekly subscription (legacy)",
+              "displayName": "Pro Weekly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Pro 주간 구독 (레거시)",
+              "displayName": "Pro 주간",
+              "locale": "ko"
+            }
+          ],
+          "productID": "com.gudocam.subscription.pro.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Pro Weekly (legacy)",
+          "subscriptionGroupID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "6600",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "PRO_MONTHLY_001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "25 live + 5 review daily.",
+              "displayName": "GudoCam Pro Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "매일 라이브 25 + 리뷰 5.",
+              "displayName": "구도캠 Pro 월간",
+              "locale": "ko"
+            }
+          ],
+          "productID": "com.gudocam.subscription.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Pro Monthly v2",
+          "subscriptionGroupID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "49000",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "PRO_ANNUAL_001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "25 live + 5 review daily. 33% off vs monthly.",
+              "displayName": "GudoCam Pro Annual",
+              "locale": "en_US"
+            },
+            {
+              "description": "매일 라이브 25 + 리뷰 5. 월간 대비 33% 할인.",
+              "displayName": "구도캠 Pro 연간",
+              "locale": "ko"
+            }
+          ],
+          "productID": "com.gudocam.subscription.pro.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Pro Annual v2",
+          "subscriptionGroupID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "12000",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "ULTIMATE_MONTHLY_001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "80 live + 10 review daily. Top challenge bonus.",
+              "displayName": "GudoCam Ultimate Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "매일 라이브 80 + 리뷰 10. 상위 보너스.",
+              "displayName": "구도캠 Ultimate 월간",
+              "locale": "ko"
+            }
+          ],
+          "productID": "com.gudocam.subscription.ultimate.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Ultimate Monthly v2",
+          "subscriptionGroupID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "99000",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "ULTIMATE_ANNUAL_001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "80 live + 10 review daily. 33% off vs monthly.",
+              "displayName": "GudoCam Ultimate Annual",
+              "locale": "en_US"
+            },
+            {
+              "description": "매일 라이브 80 + 리뷰 10. 월간 대비 33% 할인.",
+              "displayName": "구도캠 Ultimate 연간",
+              "locale": "ko"
+            }
+          ],
+          "productID": "com.gudocam.subscription.ultimate.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Ultimate Annual v2",
+          "subscriptionGroupID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
